@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.wlist.mobile"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.wlist.mobile"
