@@ -24,13 +24,15 @@ jobs:
       - name: Set up Android SDK
         run: |
           set -x
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          which sdkmanager || { echo "sdkmanager not found in PATH"; ls -la /usr/local/lib/android/sdk/ 2>/dev/null || true; ls -la /opt/android-sdk/ 2>/dev/null || true; exit 1; }
           export ANDROID_HOME="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager --install \
+          # sdkmanager is not on PATH on ubuntu-latest; locate it under cmdline-tools.
+          SDKMGR="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -1)"
+          [ -z "$SDKMGR" ] && SDKMGR="$ANDROID_HOME/tools/bin/sdkmanager"
+          echo "sdkmanager=$SDKMGR"
+          test -x "$SDKMGR" || { echo "sdkmanager not found"; ls -la "$ANDROID_HOME"; exit 1; }
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" --install \
             "platform-tools" \
             "platforms;android-37" \
             "build-tools;37.0.0"
