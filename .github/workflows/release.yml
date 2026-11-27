@@ -1,0 +1,97 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.11.5)'
+        required: true
+
+permissions:
+  contents: write   # required to create the Release and upload assets
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve tag name
+        id: tag
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          # strip a leading 'v' to get a clean version, e.g. v1.11.5 -> 1.11.5
+          VER="${TAG#v}"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Building release for tag=$TAG version=$VER"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Download sherpa-onnx AAR
+        run: |
+          mkdir -p app/libs
+          curl -L -o app/libs/sherpa-onnx.aar \
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-2.0.3.aar"
+          test -s app/libs/sherpa-onnx.aar || { echo "AAR download failed — see app/libs/README.md"; exit 1; }
+
+      - name: Grant execute for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Assemble APK
+        run: ./gradlew :app:assembleDebug --no-daemon --no-configuration-cache
+
+      - name: Rename APK
+        id: apk
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/WList-${{ steps.tag.outputs.version }}.apk"
+          echo "path=dist/WList-${{ steps.tag.outputs.version }}.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release and upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: WList ${{ steps.tag.outputs.tag }}
+          generate_release_notes: true
+          files: ${{ steps.apk.outputs.path }}
+          body: |
+            ## WList 移动上传 ${{ steps.tag.outputs.tag }}
+
+            ### 安装
+            1. 下载下方 `WList-${{ steps.tag.outputs.version }}.apk`
+            2. 传到手机（Android 7.0+）安装
+            3. 打开 App，填写你的 WList 部署地址并登录
+
+            ### 神经语音 / 语音输入模型
+            APK 不含模型（控制体积）。如需守盘助手朗读与语音输入，按 [README](https://github.com/haczen/Wlist-app#readme) 的「推送神经语音模型到手机」一节，用 adb 把 ZipVoice / Vosk 模型推到应用私有目录。
+
+            ---
+            完整变更见下方自动生成的 Release notes。
