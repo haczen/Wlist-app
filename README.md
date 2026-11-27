@@ -1,13 +1,12 @@
 <div align="center">
-
-# 🐶 WList 移动上传
+<img src="app/favicon.svg" width="86" align="right" alt="WList Logo：毛茸茸小狗坐在云上听音乐" />
+    
+<h1>wlist 移动上传</h1></br>
 
 **把手机里的文件直接上传到你的 WList 网盘。**
 
 独立的 Android 配套 App —— 不重新造轮子，直接复用 WList 已有的登录会话、目录权限和上传 API。原生 Java · 全代码布局无 XML · 零云端依赖。
 
-![Android](https://img.shields.io/badge/Android-7.0%2B-34A853?logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/Java-native-ED8B00?logo=openjdk&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
