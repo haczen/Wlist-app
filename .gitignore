@@ -1,0 +1,51 @@
+# Built application files / build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Build directories
+/build
+/app/build
+/.gradle
+/.kotlin
+/.cxx
+/.externalNativeBuild
+/captures
+
+# Gradle / IDE
+*.iml
+local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+
+# Third-party models, native libs, voice references and test scaffolding.
+# These are large binaries and some are copyright-restricted reference voices;
+# they must never enter the repository. The README explains how to obtain and
+# stage them on the device's private storage.
+/third_party/
+
+# Large on-device models bundled into assets are fetched separately (see README).
+/app/libs/*.aar
+/app/src/main/assets/asr/model.int8.onnx
+
+# Local logs and test scratch
+*.log
+folders-*.json
+pool-list*.json
+mock-listing.json
+e2e-debug.png
+/mock-server.log
+
+# Keystore / signing material
+*.keystore
+*.jks
+keystore.properties
+
+# Claude Code local state
+/.claude/

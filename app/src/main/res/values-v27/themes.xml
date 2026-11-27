@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.WlistApp" parent="Theme.WlistApp.Base">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

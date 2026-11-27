@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>WList 守盘助手</title>
+  <style>
+    * {box-sizing:border-box} html,body {margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+    body {font-family:system-ui,sans-serif;touch-action:manipulation}
+    #stage {position:absolute;inset:0;display:flex;justify-content:center;align-items:end}
+    canvas {height:100%;width:auto;max-width:100%;object-fit:contain;display:block;position:relative}
+    #stand {position:absolute;width:70%;height:8%;bottom:1%;left:15%;border-radius:50%;background:radial-gradient(ellipse,#9bd1cd88,#cee8e622 70%);border:1px solid #087e8b22}
+    #fallback {position:absolute;height:78%;width:90%;bottom:6%;left:5%}
+    .hidden {display:none}
+    #indicator {position:absolute;bottom:0;right:2%;width:7px;height:7px;background:#20a879;border-radius:50%;opacity:0}
+    body.speaking #indicator {opacity:1;animation:pulse .6s ease-in-out infinite alternate}
+    @keyframes pulse {to {transform:scale(1.45);opacity:.4}}
+    @media (prefers-reduced-motion:reduce){body.speaking #indicator{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="stand"></div>
+  <svg id="fallback" viewBox="0 0 180 220" role="img" aria-label="守盘小猫">
+    <path d="M37 112 24 27Q27 13 43 22L79 53 111 53 141 23Q157 16 156 34L145 114" fill="#F5D4DF" stroke="#A4657A" stroke-width="4"/>
+    <ellipse cx="91" cy="149" rx="62" ry="64" fill="#F9E5ED" stroke="#A4657A" stroke-width="4"/>
+    <ellipse cx="91" cy="93" rx="70" ry="53" fill="#FFF5F8" stroke="#A4657A" stroke-width="4"/>
+    <path d="M48 91q10-16 21 0M113 91q10-16 21 0" fill="none" stroke="#644551" stroke-width="5" stroke-linecap="round"/>
+    <path d="m83 105 9 6 9-6M92 111q-10 16-20 5M92 111q10 16 20 5" fill="none" stroke="#A4657A" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="47" cy="107" rx="11" ry="5" fill="#F4A7BF"/><ellipse cx="135" cy="107" rx="11" ry="5" fill="#F4A7BF"/>
+    <path d="m60 175 17 7M106 182l17-7" stroke="#A4657A" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div id="stage"></div><div id="indicator"></div>
+  <script src="live2d/core/live2d.min.js"></script>
+  <script src="live2d/core/live2dcubismcore.min.js"></script>
+  <script src="vendor/pixi.min.js"></script>
+  <script src="vendor/live2d-display.min.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
