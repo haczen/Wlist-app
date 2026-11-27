@@ -36,6 +36,8 @@ local.properties
 
 # Local logs and test scratch
 *.log
+*.pyc
+__pycache__/
 folders-*.json
 pool-list*.json
 mock-listing.json
