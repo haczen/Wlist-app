@@ -32,10 +32,12 @@
 > 把截图放到 `docs/screenshots/` 下，文件名如下，README 会自动展示。
 
 <p float="left">
-  <img src="docs/screenshots/home.png" width="200" />
-  <img src="docs/screenshots/browser.png" width="200" />
-  <img src="docs/screenshots/assistant.png" width="200" />
-  <img src="docs/screenshots/voice.png" width="200" />
+  <img src="docs/6ac42b83c3415c29417e7d3e49cad45b.jpg" width="150" />
+  <img src="docs/b6ae791736f79231a2b10adca973e487.jpg" width="150" />
+  <img src="docs/2f8d1b673208734cd517b19406b297da.jpg" width="150" />
+  <img src="docs/77f1ed34cab4679949f5b865869532b6.jpg" width="150" />
+  <img src="docs/b2c54dab70a9004ff926e53db7b79de1.jpg" width="150" />
+  <img src="docs/db81f16dc3338dd40c082365b9f49c95.jpg" width="150" />
 </p>
 
 ## 🔗 与 WList 网站的关系
